@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSetu Header</title>
+    <link rel="stylesheet" href="headercss.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Component Start -->
+    <header id="eventsetu-header" class="eventsetu-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="images/logo.png" alt="EventSetu Logo" class="logo-img">
+                    <span class="logo-text">EventSetu</span>
+                </a>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="event.html" class="nav-link">Events</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <button class="search-toggle" aria-label="Toggle search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-form-container">
+                        <form class="search-form">
+                            <input type="text" placeholder="Search events..." class="search-input">
+                            <button type="submit" class="search-submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="user-menu">
+                    <button class="user-toggle" aria-label="User menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown">
+                        <ul class="user-dropdown-list">
+                            <li class="user-dropdown-item"><a href="login.html" class="user-dropdown-link">Log In</a></li>
+                            <li class="user-dropdown-item"><a href="register.html" class="user-dropdown-link">Sign Up</a></li>
+                            <li class="user-dropdown-item"><a href="profile.html" class="user-dropdown-link">My Profile</a></li>
+                            <li class="user-dropdown-item"><a href="saved-events.html" class="user-dropdown-link">Saved Events</a></li>
+                            <li class="user-dropdown-item"><a href="#" class="user-dropdown-link logout-link">Log Out</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span class="hamburger-icon"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <nav class="mobile-nav">
+                <ul class="mobile-nav-list">
+                    <li class="mobile-nav-item"><a href="home.html" class="mobile-nav-link">Home</a></li>
+                    <li class="mobile-nav-item"><a href="event.html" class="mobile-nav-link">Events</a></li>
+                    <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">About</a></li>
+                    <li class="mobile-nav-item"><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+                    <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link">Log In</a></li>
+                    <li class="mobile-nav-item"><a href="signup.html" class="mobile-nav-link">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <script src="headerjs.js"></script>
+</body>
+</html>

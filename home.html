@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSetu - Explore Academic Opportunities</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="maincss.css">
+</head>
+<body>
+ 
+  <div id="header-container"></div>
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Discover Academic Opportunities</h1>
+        <p>Find and participate in academic events, workshops, competitions and more, all in one place.</p>
+        <div class="hero-buttons">
+          <a href="event.html" class="btn btn-primary">Browse Events</a>
+          <a href="login.html" class="btn btn-outline no-auth-required">Sign Up Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Why EventSetu?</h2>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>Find Events Easily</h3>
+          <p>Filter events by category, mode, eligibility, and more to find events that match your interests.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bookmark"></i>
+          </div>
+          <h3>Save For Later</h3>
+          <p>Bookmark events you're interested in and access them anytime from your saved events.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h3>Never Miss Deadlines</h3>
+          <p>Get notifications about upcoming events and registration deadlines.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-university"></i>
+          </div>
+          <h3>All Colleges & Tiers</h3>
+          <p>Events from various colleges across different tiers to give you diverse opportunities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Categories Section -->
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">Explore Categories</h2>
+      
+      <div class="category-grid">
+        <a href="events.html?category=technical" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3>Technical Events</h3>
+        </a>
+        
+        <a href="events.html?category=cultural" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-theater-masks"></i>
+          </div>
+          <h3>Cultural Events</h3>
+        </a>
+        
+        <a href="events.html?category=workshops" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <h3>Workshops</h3>
+        </a>
+        
+        <a href="events.html?category=conferences" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Conferences</h3>
+        </a>
+        
+        <a href="events.html?category=competitions" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <h3>Competitions</h3>
+        </a>
+        
+        <a href="events.html?category=hackathons" class="category-card">
+          <div class="category-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Hackathons</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Featured Events Section -->
+  <section class="featured-events">
+    <div class="container">
+      <h2 class="section-title">Featured Events</h2>
+      
+      <div id="featured-events-list" class="event-grid">
+        <!-- Events will be loaded dynamically -->
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+        </div>
+      </div>
+      
+      <div class="view-all-link">
+        <a href="event.html" class="btn btn-outline">View All Events</a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="assets/images/logo.png" alt="EventSetu">
+          <span>EventSetu</span>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-links-group">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a href="event.html">Events</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 EventSetu. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  
+  <!-- App Scripts -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="homejs.js"></script>
+  
+  <script>
+    // Logout functionality
+    document.getElementById('logout-link')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-container').innerHTML = data;
+      });
+  </script>
+  
+</body>
+</html>

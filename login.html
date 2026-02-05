@@ -1,0 +1,484 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EventSetu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="maincss.css">
+</head>
+<body data-requires-auth="false">
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/images/logo.png" alt="EventSetu">
+          <span>EventSetu</span>
+        </a>
+      </div>
+      
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="event.html">Events</a></li>
+          <li class="auth-required" style="display: none;"><a href="saved-events.html">Saved Events</a></li>
+          <li class="admin-required" style="display: none;"><a href="admin/events.html">Manage Events</a></li>
+          <li class="no-auth-required"><a href="login.html" class="active">Login</a></li>
+          <li class="no-auth-required"><a href="register.html">Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <section class="auth-section">
+    <div class="container">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>Login to EventSetu</h1>
+          <p>Welcome back! Log in to access your account</p>
+        </div>
+        
+        <div class="auth-form-container">
+          <form id="login-form" class="auth-form">
+            <div id="login-error" class="auth-error" style="display: none;"></div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="password-input">
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                <button type="button" class="password-toggle">
+                  <i class="far fa-eye"></i>
+                </button>
+              </div>
+              <div class="forgot-password">
+                <a href="forgot-password.html">Forgot password?</a>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Log In</button>
+            
+            <div class="social-auth">
+              <div class="social-auth-divider">
+                <span>OR</span>
+              </div>
+              
+              <button type="button" id="google-login" class="btn btn-outline btn-block social-btn">
+                <img src="assets/images/google-icon.svg" alt="Google" class="social-icon">
+                Continue with Google
+              </button>
+            </div>
+          </form>
+          
+          <div class="auth-alternate">
+            <p>Don't have an account? <a href="register.html">Register</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="assets/images/logo.png" alt="EventSetu">
+          <span>EventSetu</span>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-links-group">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a href="event.html">Events</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 EventSetu. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  
+  <script>
+function initLoginPage() {
+  const loginForm = document.getElementById('login-form');
+  const loginError = document.getElementById('login-error');
+  const googleLogin = document.getElementById('google-login');
+  const passwordToggles = document.querySelectorAll('.password-toggle');
+  
+  if (loginForm) {
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      if (!email || !password) {
+        showLoginError('Please enter both email and password.');
+        return;
+      }
+      
+      try {
+        const submitButton = loginForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+        
+        await loginWithEmail(email, password);
+        
+        redirectAfterLogin();
+      } catch (error) {
+        console.error('Login error:', error);
+        showLoginError(error.message || 'Failed to login. Please check your credentials and try again.');
+        
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Log In';
+      }
+    });
+  }
+  
+  if (googleLogin) {
+    googleLogin.addEventListener('click', async function() {
+      try {
+        googleLogin.disabled = true;
+        googleLogin.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting to Google...';
+        
+        await loginWithGoogle();
+        
+        redirectAfterLogin();
+      } catch (error) {
+        console.error('Google login error:', error);
+        showLoginError(error.message || 'Failed to login with Google. Please try again.');
+        
+        googleLogin.disabled = false;
+        googleLogin.innerHTML = '<img src="assets/images/google-icon.svg" alt="Google" class="social-icon"> Continue with Google';
+      }
+    });
+  }
+  
+  if (passwordToggles) {
+    passwordToggles.forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        const passwordInput = this.previousElementSibling;
+        const icon = this.querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        } else {
+          passwordInput.type = 'password';
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        }
+      });
+    });
+  }
+  
+  checkForRedirectParam();
+}
+function showLoginError(message) {
+  const loginError = document.getElementById('login-error');
+  if (loginError) {
+    loginError.textContent = message;
+    loginError.style.display = 'block';
+  }
+}
+
+function checkForRedirectParam() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const redirectUrl = urlParams.get('redirect');
+  
+  if (redirectUrl) {
+    localStorage.setItem('redirectAfterLogin', redirectUrl);
+  }
+}
+
+function redirectAfterLogin() {
+  const redirectUrl = localStorage.getItem('redirectAfterLogin');
+  
+  if (redirectUrl) {
+    localStorage.removeItem('redirectAfterLogin');
+    window.location.href = redirectUrl;
+  } else {
+    window.location.href = '/index.html';
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  initLoginPage();
+}); -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication Form</title>
+  <!-- <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js"></script> -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #4fb3bf; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { background-color: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); width: 100%; max-width: 400px; padding: 2rem; transition: all 0.3s ease; }
+    h1 { text-align: center; margin-bottom: 1.5rem; color: #000000; }
+    .form-group { margin-bottom: 1.5rem; }
+    label { display: block; margin-bottom: 0.5rem; color: #555; font-weight: 500; }
+    input { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; transition: all 0.3s ease; }
+    input:focus { border-color: #000000; outline: none; box-shadow: 0 0 0 3px rgba(108, 60, 233, 0.1); }
+    button { width: 100%; padding: 0.75rem; border: none; border-radius: 6px; background-color: #00838f; color: rgb(255, 255, 255); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-bottom: 1rem; }
+    button:hover { background-color: #675c5a; }
+    .google-btn { background-color: white; color: #555; border: 1px solid #ddd; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .google-btn:hover { background-color: #f5f5f5; }
+    .toggle { text-align: center; margin-top: 1rem; color: #000000; cursor: pointer; font-weight: bold; }
+    .error-message { color: #e74c3c; margin-top: 1rem; text-align: center; display: none; }
+  </style>
+  <!-- <div id="header-container"></div> -->
+</head>
+<body>
+  <div class="container">
+    <h1 id="form-title">Sign Up</h1>
+    <div id="error-message" class="error-message"></div>
+
+    <form id="signup-form">
+      <div class="form-group">
+        <label for="signup-username">Username</label>
+        <input type="text" id="signup-username" required />
+      </div>
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" required />
+      </div>
+      <div class="form-group">
+        <label for="signup-phone">Phone Number</label>
+        <input type="tel" id="signup-phone" required />
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" required />
+      </div>
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <form id="signin-form" style="display: none;">
+      <div class="form-group">
+        <label for="signin-email">Email</label>
+        <input type="email" id="signin-email" required />
+      </div>
+      <div class="form-group">
+        <label for="signin-password">Password</label>
+        <input type="password" id="signin-password" required />
+      </div>
+      <button type="submit">Sign In</button>
+    </form>
+    <button id="google-btn">Login with Google</button>
+
+    <!-- <button type="button" id="google-btn" class="google-btn">
+      <svg class="google-icon" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+      </svg>
+      Sign in with Google
+    </button> -->
+
+    <div class="toggle" id="toggle-form">Already have an account? Sign In</div>
+  </div>
+
+  <script type="module">
+    // Firebase modular imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, setDoc, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtbTzYzCI_b263Ccgai_ljYVN60YRkCew",
+      authDomain: "yojanaloginauth.firebaseapp.com",
+      projectId: "yojanaloginauth",
+      storageBucket: "yojanaloginauth.appspot.com",
+      messagingSenderId: "1029580335611",
+      appId: "1:1029580335611:web:ed2be56f389c96f485835e",
+      measurementId: "G-1DNH8BYRX2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const signupForm = document.getElementById('signup-form');
+    const signinForm = document.getElementById('signin-form');
+    const toggleForm = document.getElementById('toggle-form');
+    const errorMessage = document.getElementById('error-message');
+    const googleBtn = document.getElementById('google-btn');
+
+
+    // Toggle between Sign Up and Sign In forms
+    toggleForm.addEventListener('click', () => {
+      const isSignupVisible = signupForm.style.display !== 'none';
+      signupForm.style.display = isSignupVisible ? 'none' : 'block';
+      signinForm.style.display = isSignupVisible ? 'block' : 'none';
+      document.getElementById('form-title').textContent = isSignupVisible ? 'Sign In' : 'Sign Up';
+      toggleForm.textContent = isSignupVisible ? "Don't have an account? Sign Up" : 'Already have an account? Sign In';
+    });
+
+    // Handle Sign Up form submission
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const username = document.getElementById('signup-username').value;
+      const phone = document.getElementById('signup-phone').value;
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        
+        // Update profile with username
+        await updateProfile(user, { displayName: username });
+
+        // Store user data in Firestore
+        await setDoc(doc(db, "authUsers", user.uid), {
+          uid: user.uid,
+          email: user.email,
+          username,
+          phone,
+          createdAt: serverTimestamp()
+        });
+
+        alert('Sign up successful! Welcome, ' + user.displayName);
+        signupForm.reset();
+        window.location.href = "home.html";  
+      } catch (err) {
+        if (err.code === 'auth/email-already-in-use') {
+          showMessage("This email is already in use. Please sign in instead.");
+          toggleForm.click(); // Switch to sign-in form automatically
+        } else {
+          showMessage(err.message);
+        }
+      }
+    });
+
+    // Handle Sign In form submission
+    signupForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('signup-email').value;
+  const password = document.getElementById('signup-password').value;
+  const username = document.getElementById('signup-username').value;
+  const phone = document.getElementById('signup-phone').value;
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    await updateProfile(user, { displayName: username });
+
+    await setDoc(doc(db, "authUsers", user.uid), {
+      uid: user.uid,
+      email: user.email,
+      username,
+      phone,
+      createdAt: serverTimestamp()
+    });
+
+    alert('Sign up successful! Welcome, ' + user.displayName);
+    signupForm.reset();
+
+    // Redirect to the main landing page or dashboard
+    window.location.href = "home.html";  // Or use "index.html"
+  } catch (err) {
+    if (err.code === 'auth/email-already-in-use') {
+      showMessage("This email is already in use. Please sign in instead.");
+      toggleForm.click(); // optional: auto-switch to Sign In form
+    } else {
+      showMessage(err.message);
+    }
+  }
+});
+
+
+    // Google Sign-In logic
+    googleBtn.addEventListener('click', async () => {
+  const provider = new GoogleAuthProvider();
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+    console.log("User UID:", user.uid); // For debugging
+
+    const userRef = doc(db, 'authUsers', user.uid);
+    const docSnap = await getDoc(userRef);
+
+    if (!docSnap.exists()) {
+      await setDoc(userRef, {
+        uid: user.uid,
+        username: user.displayName,
+        email: user.email,
+        phone: user.phoneNumber || null,
+        createdAt: serverTimestamp()
+      });
+      alert("Welcome, new user " + user.displayName + "!");
+    } else {
+      alert("Welcome back, " + user.displayName + "!");
+    }
+    
+    // Redirect to the main landing page or dashboard
+    window.location.href = "home.html";  // Or use "index.html" if that's your landing page
+  } catch (err) {
+    showMessage(err.message);
+  }
+});
+
+
+
+    // Function to display error messages
+    function showMessage(msg) {
+      errorMessage.textContent = msg;
+      errorMessage.style.display = 'block';
+      setTimeout(() => errorMessage.style.display = 'none', 5000);
+    }
+</script>
+<script>
+  fetch('header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-container').innerHTML = data;
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "eventsetu-scraper",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "cheerio": "^1.0.0",
+    "firebase-admin": "^13.2.0",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^24.6.1"
+  }
+}

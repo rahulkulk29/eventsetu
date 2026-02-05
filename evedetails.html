@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details - EventSetu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="maincss.css">
+</head>
+<body data-requires-auth="false">
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/images/logo.png" alt="EventSetu">
+          <span>EventSetu</span>
+        </a>
+      </div>
+      
+      <nav class="nav">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="event.html">Events</a></li>
+          <li class="auth-required" style="display: none;"><a href="saved-events.html">Saved Events</a></li>
+          <li class="admin-required" style="display: none;"><a href="admin/events.html">Manage Events</a></li>
+          <li class="no-auth-required"><a href="login.html">Login</a></li>
+          <li class="no-auth-required"><a href="register.html">Register</a></li>
+          <li class="auth-required" style="display: none;"><a href="profile.html">Profile</a></li>
+          <li class="auth-required" style="display: none;"><a href="#" id="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Event Details Content -->
+  <section class="event-details-section">
+    <div class="container">
+      <!-- Loading Indicator -->
+      <div id="loading-indicator" class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+      </div>
+      
+      <!-- Event Details Container -->
+      <div id="event-details" class="event-details-container" style="display: none;">
+        <!-- Event details will be loaded dynamically -->
+      </div>
+      
+      <!-- Similar Events -->
+      <div class="similar-events">
+        <h2>Similar Events</h2>
+        <div id="similar-events-list" class="event-grid">
+          <!-- Similar events will be loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="assets/images/logo.png" alt="EventSetu">
+          <span>EventSetu</span>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-links-group">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="event.html">Events</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-links-group">
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2025 EventSetu. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  
+  <!-- App Scripts -->
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/event-details.js"></script>
+  
+  <script>
+    // Logout functionality
+    document.getElementById('logout-link')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+</body>
+</html>

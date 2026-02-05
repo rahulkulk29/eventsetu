@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSetu | Explore Academic Opportunities</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00838f;
+      --accent: #26a69a;
+      --text-dark: #000;
+      --background: #f5f9fa;
+      --card-bg: #fff;
+      --success: #66bb6a;
+      --error: #ef5350;
+      --radius-md: 12px;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--background);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .form-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .form-row {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-submit:hover {
+      background: var(--accent);
+    }
+    .success-message {
+      display: none;
+      padding: 1rem;
+      background: var(--success);
+      color: white;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <section class="form-section" id="form">
+    <div class="container">
+      <h2>Find Your Perfect Event</h2>
+      <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i> Your preferences have been saved! We'll notify you of matching events.
+      </div>
+      <form id="eventFilterForm" class="form-card">
+        <div class="form-row">
+          <label for="collegeTier">College Tier</label>
+          <select id="collegeTier" class="form-control" required>
+            <option value="">Select Tier</option>
+            <option value="IIT">IIT</option>
+            <option value="IIIT">IIIT</option>
+            <option value="Tier 1">Tier 1</option>
+            <option value="Tier 2">Tier 2</option>
+            <option value="Tier 3">Tier 3</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="collegeName">College Name</label>
+          <select id="collegeName" class="form-control" required>
+            <option value="">Select College</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-search"></i> Find Events
+        </button>
+      </form>
+      <div class="loading" id="loadingIndicator">
+        <i class="fas fa-spinner fa-spin"></i> Saving your preferences...
+      </div>
+    </div>
+  </section>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js';
+    import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const collegesByTier = {
+      "IIT": ["IIT Dharwad"],
+      "IIIT": ["IIIT Dharwad", "IIIT Raichur"],
+      "Tier 1": ["NITK Surathkal", "RVCE Bengaluru"],
+      "Tier 2": ["PES University", "MSRIT"],
+      "Tier 3": ["New Horizon College", "AMC College"]
+    };
+
+    const form = document.getElementById("eventFilterForm");
+    const collegeTier = document.getElementById("collegeTier");
+    const collegeName = document.getElementById("collegeName");
+    const emailInput = document.getElementById("email");
+    const loading = document.getElementById("loadingIndicator");
+    const successMessage = document.getElementById("successMessage");
+
+    collegeTier.addEventListener("change", () => {
+      const selectedTier = collegeTier.value;
+      collegeName.innerHTML = `<option value=''>Select College</option>`;
+      if (collegesByTier[selectedTier]) {
+        collegesByTier[selectedTier].forEach(college => {
+          const option = document.createElement("option");
+          option.value = college;
+          option.textContent = college;
+          collegeName.appendChild(option);
+        });
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        collegeTier: collegeTier.value,
+        collegeName: collegeName.value,
+        email: emailInput.value,
+        timestamp: new Date()
+      };
+
+      loading.style.display = "block";
+      successMessage.style.display = "none";
+
+      try {
+        await addDoc(collection(db, "userPreferences"), data);
+        successMessage.style.display = "block";
+        form.reset();
+      } catch (err) {
+        alert("Failed to save: " + err.message);
+      } finally {
+        loading.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
